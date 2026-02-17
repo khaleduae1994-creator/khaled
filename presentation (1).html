@@ -1,0 +1,1782 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HELENE JAPANESE — Strategic Marketing Plan</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700;900&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ===== RESET & BASE ===== */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 100%; height: 100%; overflow: hidden; font-family: 'Inter', sans-serif; background: #0a0a0f; color: #e8e4df; }
+
+/* ===== CSS VARIABLES ===== */
+:root {
+  --gold: #c9a96e;
+  --gold-light: #e2c992;
+  --gold-dark: #a07d3f;
+  --crimson: #8b2035;
+  --crimson-light: #b83050;
+  --navy: #0d1b2a;
+  --navy-light: #1b2d44;
+  --slate: #2a2a3a;
+  --bg-dark: #0a0a0f;
+  --bg-card: rgba(255,255,255,0.04);
+  --text-primary: #f0ece6;
+  --text-secondary: #a09a90;
+  --text-muted: #6a645c;
+  --border: rgba(201,169,110,0.15);
+  --shadow: 0 20px 60px rgba(0,0,0,0.4);
+  --radius: 16px;
+  --transition: 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ===== PROGRESS BAR ===== */
+#progress-bar {
+  position: fixed; top: 0; left: 0; height: 3px; z-index: 1000;
+  background: linear-gradient(90deg, var(--gold-dark), var(--gold), var(--gold-light));
+  transition: width 0.4s ease;
+  box-shadow: 0 0 12px rgba(201,169,110,0.5);
+}
+
+/* ===== SLIDE COUNTER ===== */
+#slide-counter {
+  position: fixed; bottom: 28px; right: 36px; z-index: 1000;
+  font-family: 'Inter', sans-serif; font-size: 13px; font-weight: 500;
+  color: var(--text-muted); letter-spacing: 2px;
+}
+#slide-counter .current { color: var(--gold); font-weight: 700; font-size: 16px; }
+
+/* ===== NAVIGATION ===== */
+.nav-btn {
+  position: fixed; top: 50%; z-index: 1000; transform: translateY(-50%);
+  width: 48px; height: 48px; border-radius: 50%; border: 1px solid var(--border);
+  background: rgba(10,10,15,0.7); backdrop-filter: blur(10px);
+  color: var(--gold); font-size: 18px; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  transition: all 0.3s ease; opacity: 0.5;
+}
+.nav-btn:hover { opacity: 1; background: rgba(201,169,110,0.15); border-color: var(--gold); }
+#prev-btn { left: 20px; }
+#next-btn { right: 20px; }
+
+/* ===== SLIDE CONTAINER ===== */
+#slides-container {
+  width: 100%; height: 100vh; position: relative; overflow: hidden;
+}
+.slide {
+  position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+  display: flex; align-items: center; justify-content: center;
+  padding: 60px 80px;
+  opacity: 0; transform: translateX(60px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+  pointer-events: none;
+}
+.slide.active {
+  opacity: 1; transform: translateX(0); pointer-events: all;
+}
+.slide.exit-left {
+  opacity: 0; transform: translateX(-60px);
+}
+
+/* ===== SLIDE INNER ===== */
+.slide-inner {
+  width: 100%; max-width: 1200px; max-height: 90vh;
+  overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--gold-dark) transparent;
+}
+.slide-inner::-webkit-scrollbar { width: 4px; }
+.slide-inner::-webkit-scrollbar-thumb { background: var(--gold-dark); border-radius: 4px; }
+
+/* ===== TYPOGRAPHY ===== */
+.slide-label {
+  font-size: 11px; font-weight: 600; letter-spacing: 4px; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 12px; display: inline-block;
+  padding: 4px 14px; border: 1px solid var(--border); border-radius: 20px;
+  background: rgba(201,169,110,0.06);
+}
+h1.hero-title {
+  font-family: 'Playfair Display', serif; font-size: 64px; font-weight: 900;
+  line-height: 1.1; margin-bottom: 20px;
+  background: linear-gradient(135deg, var(--gold-light), var(--gold), var(--gold-dark));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+h2.slide-title {
+  font-family: 'Playfair Display', serif; font-size: 42px; font-weight: 700;
+  line-height: 1.2; margin-bottom: 16px; color: var(--text-primary);
+}
+h3.section-title {
+  font-family: 'Inter', sans-serif; font-size: 20px; font-weight: 600;
+  color: var(--gold); margin-bottom: 12px; letter-spacing: 0.5px;
+}
+h4.card-title {
+  font-family: 'Inter', sans-serif; font-size: 16px; font-weight: 600;
+  color: var(--text-primary); margin-bottom: 8px;
+}
+p.slide-subtitle {
+  font-size: 20px; line-height: 1.6; color: var(--text-secondary);
+  max-width: 700px; margin-bottom: 24px;
+}
+p.body-text {
+  font-size: 15px; line-height: 1.7; color: var(--text-secondary); margin-bottom: 12px;
+}
+.highlight { color: var(--gold); font-weight: 600; }
+.jp-text { font-family: 'Noto Sans JP', sans-serif; }
+
+/* ===== DECORATIVE LINE ===== */
+.gold-line {
+  width: 60px; height: 2px; margin: 20px 0;
+  background: linear-gradient(90deg, var(--gold), transparent);
+}
+
+/* ===== GRID LAYOUTS ===== */
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 20px; }
+.grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px; margin-top: 20px; }
+.grid-4 { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 16px; margin-top: 20px; }
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; }
+
+/* ===== CARDS ===== */
+.card {
+  background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 24px; transition: all 0.3s ease; position: relative; overflow: hidden;
+}
+.card:hover { border-color: var(--gold-dark); background: rgba(201,169,110,0.04); }
+.card::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent); opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.card:hover::before { opacity: 1; }
+
+.card-sm { padding: 18px; }
+.card-accent { border-left: 3px solid var(--gold); }
+.card-dark { background: rgba(13,27,42,0.5); }
+
+/* ===== STAT BLOCKS ===== */
+.stat { text-align: center; padding: 20px; }
+.stat-value {
+  font-family: 'Playfair Display', serif; font-size: 42px; font-weight: 700;
+  color: var(--gold); line-height: 1;
+}
+.stat-label {
+  font-size: 12px; font-weight: 500; letter-spacing: 2px; text-transform: uppercase;
+  color: var(--text-muted); margin-top: 8px;
+}
+
+/* ===== TABLES ===== */
+.data-table { width: 100%; border-collapse: collapse; margin-top: 16px; font-size: 14px; }
+.data-table th {
+  text-align: left; padding: 12px 16px; font-weight: 600; font-size: 11px;
+  letter-spacing: 2px; text-transform: uppercase; color: var(--gold);
+  border-bottom: 1px solid var(--border); background: rgba(201,169,110,0.04);
+}
+.data-table td {
+  padding: 10px 16px; border-bottom: 1px solid rgba(255,255,255,0.03);
+  color: var(--text-secondary);
+}
+.data-table tr:hover td { background: rgba(201,169,110,0.02); }
+
+/* ===== LISTS ===== */
+.feature-list { list-style: none; }
+.feature-list li {
+  padding: 8px 0 8px 24px; position: relative; font-size: 15px;
+  color: var(--text-secondary); line-height: 1.6;
+}
+.feature-list li::before {
+  content: ''; position: absolute; left: 0; top: 16px;
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--gold); opacity: 0.7;
+}
+
+.check-list { list-style: none; }
+.check-list li {
+  padding: 6px 0 6px 28px; position: relative; font-size: 14px;
+  color: var(--text-secondary); line-height: 1.6;
+}
+.check-list li::before {
+  content: '✓'; position: absolute; left: 0; top: 5px;
+  color: var(--gold); font-weight: 700; font-size: 14px;
+}
+
+/* ===== BADGES ===== */
+.badge {
+  display: inline-block; padding: 4px 12px; border-radius: 20px;
+  font-size: 11px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase;
+}
+.badge-gold { background: rgba(201,169,110,0.15); color: var(--gold); }
+.badge-crimson { background: rgba(139,32,53,0.2); color: var(--crimson-light); }
+.badge-navy { background: rgba(27,45,68,0.5); color: #6b8ab8; }
+
+/* ===== TIMELINE ===== */
+.timeline { position: relative; padding-left: 30px; margin-top: 16px; }
+.timeline::before {
+  content: ''; position: absolute; left: 8px; top: 0; bottom: 0;
+  width: 2px; background: linear-gradient(to bottom, var(--gold), transparent);
+}
+.timeline-item { position: relative; margin-bottom: 20px; }
+.timeline-item::before {
+  content: ''; position: absolute; left: -26px; top: 6px;
+  width: 10px; height: 10px; border-radius: 50%;
+  background: var(--gold); border: 2px solid var(--bg-dark);
+}
+.timeline-item .tl-label {
+  font-size: 11px; font-weight: 600; letter-spacing: 2px;
+  text-transform: uppercase; color: var(--gold); margin-bottom: 4px;
+}
+.timeline-item .tl-text { font-size: 14px; color: var(--text-secondary); line-height: 1.5; }
+
+/* ===== PHASE INDICATOR ===== */
+.phase-bar {
+  display: flex; gap: 4px; margin: 20px 0; height: 6px; border-radius: 3px; overflow: hidden;
+}
+.phase-bar .seg { flex: 1; border-radius: 3px; }
+.phase-bar .seg-1 { background: var(--gold-dark); }
+.phase-bar .seg-2 { background: var(--gold); }
+.phase-bar .seg-3 { background: var(--gold-light); }
+.phase-bar .seg-4 { background: var(--crimson); }
+
+/* ===== PILLAR BLOCKS ===== */
+.pillar {
+  text-align: center; padding: 30px 20px;
+  background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius);
+}
+.pillar-number {
+  font-family: 'Playfair Display', serif; font-size: 48px; font-weight: 700;
+  color: var(--gold); opacity: 0.3; line-height: 1;
+}
+.pillar h4 { margin-top: 8px; font-size: 16px; color: var(--text-primary); font-weight: 600; }
+.pillar p { font-size: 13px; color: var(--text-secondary); margin-top: 8px; line-height: 1.5; }
+
+/* ===== BUDGET BAR ===== */
+.budget-bar-wrap { margin: 8px 0; }
+.budget-bar-label { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 4px; }
+.budget-bar-label span:first-child { color: var(--text-secondary); }
+.budget-bar-label span:last-child { color: var(--gold); font-weight: 600; }
+.budget-bar { height: 8px; background: rgba(255,255,255,0.05); border-radius: 4px; overflow: hidden; }
+.budget-bar-fill { height: 100%; border-radius: 4px; background: linear-gradient(90deg, var(--gold-dark), var(--gold)); transition: width 1s ease; }
+
+/* ===== KPI GAUGE ===== */
+.kpi-row { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 16px; }
+.kpi-item {
+  flex: 1; min-width: 140px; text-align: center; padding: 16px;
+  background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px;
+}
+.kpi-val { font-family: 'Playfair Display', serif; font-size: 28px; font-weight: 700; color: var(--gold); }
+.kpi-label { font-size: 11px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; margin-top: 4px; }
+
+/* ===== TITLE SLIDE SPECIAL ===== */
+.title-slide { text-align: center; }
+.title-slide .jp-accent {
+  font-family: 'Noto Sans JP', sans-serif; font-size: 14px; font-weight: 300;
+  color: var(--text-muted); letter-spacing: 8px; margin-bottom: 30px;
+}
+.title-slide .divider {
+  width: 120px; height: 1px; margin: 30px auto;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+.title-slide .confidential {
+  font-size: 11px; letter-spacing: 3px; text-transform: uppercase;
+  color: var(--text-muted); margin-top: 40px;
+  padding-top: 20px; border-top: 1px solid var(--border);
+  display: inline-block;
+}
+
+/* ===== THANK YOU SLIDE ===== */
+.thank-slide { text-align: center; }
+.thank-slide h1 {
+  font-family: 'Playfair Display', serif; font-size: 72px; font-weight: 900;
+  background: linear-gradient(135deg, var(--gold-light), var(--gold), var(--gold-dark));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+}
+
+/* ===== BACKGROUND PATTERNS ===== */
+.slide::after {
+  content: ''; position: absolute; top: 0; right: 0; width: 400px; height: 400px;
+  background: radial-gradient(circle, rgba(201,169,110,0.03) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+/* ===== ANIMATIONS ===== */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.slide.active .animate-in { animation: fadeInUp 0.6s ease forwards; }
+.slide.active .delay-1 { animation-delay: 0.1s; opacity: 0; }
+.slide.active .delay-2 { animation-delay: 0.2s; opacity: 0; }
+.slide.active .delay-3 { animation-delay: 0.3s; opacity: 0; }
+.slide.active .delay-4 { animation-delay: 0.4s; opacity: 0; }
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 900px) {
+  .slide { padding: 40px 30px; }
+  h1.hero-title { font-size: 40px; }
+  h2.slide-title { font-size: 30px; }
+  .grid-2, .grid-3, .grid-4, .two-col { grid-template-columns: 1fr; }
+  .stat-value { font-size: 32px; }
+}
+
+/* ===== MINIMAP ===== */
+#minimap {
+  position: fixed; left: 20px; top: 50%; transform: translateY(-50%);
+  z-index: 1000; display: flex; flex-direction: column; gap: 4px;
+}
+.minimap-dot {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: rgba(255,255,255,0.15); cursor: pointer;
+  transition: all 0.3s ease;
+}
+.minimap-dot.active { background: var(--gold); transform: scale(1.5); }
+.minimap-dot:hover { background: var(--gold-light); }
+</style>
+</head>
+<body>
+
+<!-- Progress Bar -->
+<div id="progress-bar" style="width: 0%"></div>
+
+<!-- Slide Counter -->
+<div id="slide-counter"><span class="current">01</span> / <span id="total">36</span></div>
+
+<!-- Navigation -->
+<button class="nav-btn" id="prev-btn">&#8592;</button>
+<button class="nav-btn" id="next-btn">&#8594;</button>
+
+<!-- Minimap -->
+<div id="minimap"></div>
+
+<!-- ==================== SLIDES ==================== -->
+<div id="slides-container">
+
+<!-- SLIDE 1: TITLE -->
+<div class="slide active" data-slide="1">
+  <div class="slide-inner title-slide">
+    <div class="jp-accent animate-in">精密再生医��</div>
+    <h1 class="hero-title animate-in delay-1">HELENE JAPANESE</h1>
+    <p class="slide-subtitle animate-in delay-2" style="margin: 0 auto 10px; text-align:center;">Precision Regenerative Medicine</p>
+    <div class="divider animate-in delay-2"></div>
+    <p class="slide-subtitle animate-in delay-3" style="margin: 0 auto; text-align:center; font-size:18px;">
+      Strategic Marketing Plan<br>GCC Market Entry &amp; Leadership
+    </p>
+    <div class="divider animate-in delay-3"></div>
+    <div class="confidential animate-in delay-4">Confidential Presentation</div>
+  </div>
+</div>
+
+<!-- SLIDE 2: EXECUTIVE SUMMARY -->
+<div class="slide" data-slide="2">
+  <div class="slide-inner">
+    <span class="slide-label animate-in">Executive Summary</span>
+    <h2 class="slide-title animate-in delay-1">The Opportunity</h2>
+    <div class="gold-line animate-in delay-1"></div>
+    <p class="slide-subtitle animate-in delay-2">Japanese precision meets GCC accessibility in regenerative medicine — a $4.2B market with 23% annual growth.</p>
+    <div class="grid-3 animate-in delay-3">
+      <div class="card" style="text-align:center;">
+        <div class="stat-value">$4.2B</div>
+        <div class="stat-label">GCC Wellness Market</div>
+      </div>
+      <div class="card" style="text-align:center;">
+        <div class="stat-value">23%</div>
+        <div class="stat-label">Annual Growth</div>
+      </div>
+      <div class="card" style="text-align:center;">
+        <div class="stat-value">24</div>
+        <div class="stat-label">Months to Leadership</div>
+      </div>
+    </div>
+    <div class="grid-2 animate-in delay-4" style="margin-top:20px;">
+      <div class="card card-accent">
+        <h4 class="card-title">Investment Required</h4>
+        <p class="body-text">$3.6M – $5.0M over 24 months</p>
+      </div>
+      <div class="card card-accent">
+        <h4 class="card-title">Expected Return</h4>
+        <p class="body-text">$15M – $25M revenue by Year 2</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 3: MARKET OPPORTUNITY -->
+<div class="slide" data-slide="3">
+  <div class="slide-inner">
+    <span class="slide-label animate-in">Market Analysis</span>
+    <h2 class="slide-title animate-in delay-1">GCC Market Opportunity</h2>
+    <div class="gold-line animate-in delay-1"></div>
+    <div class="two-col animate-in delay-2">
+      <div>
+        <h3 class="section-title">Market Size Breakdown</h3>
+        <div class="budget-bar-wrap">
+          <div class="budget-bar-label"><span>Saudi Arabia</span><span>$1.8B</span></div>
+          <div class="budget-bar"><div class="budget-bar-fill" style="width:85%"></div></div>
+        </div>
+        <div class="budget-bar-wrap">
+          <div class="budget-bar-label"><span>UAE</span><span>$1.2B</span></div>
+          <div class="budget-bar"><div class="budget-bar-fill" style="width:57%"></div></div>
+        </div>
+        <div class="budget-bar-wrap">
+          <div class="budget-bar-label"><span>Other GCC</span><span>$1.2B</span></div>
+          <div class="budget-bar"><div class="budget-bar-fill" style="width:57%"></div></div>
+        </div>
+        <div style="margin-top:20px;">
+          <h3 class="section-title">Growth Drivers</h3>
+          <ul class="check-list">
+            <li>Anti-aging treatments demand surge</li>
+            <li>Orthopedic regeneration adoption</li>
+            <li>Aesthetic procedure growth</li>
+            <li>Chronic condition management</li>
+            <li>500,000+ medical tourists annually</li>
+          </ul>
+        </div>
+      </div>
+      <div>
+        <h3 class="section-title">Medical Tourism</h3>
+        <div class="card" style="text-align:center; margin-bottom:16px;">
+          <div class="stat-value">$3.5B</div>
+          <div class="stat-label">Medical Tourism Market</div>
+        </div>
+        <div class="card" style="text-align:center;">
+          <div class="stat-value">15%</div>
+          <div class="stat-label">Year-over-Year Growth</div>
+        </div>
+        <p class="body-text" style="margin-top:16px;">The premium segment remains significantly underserved, creating a clear first-mover advantage for a licensed, credible provider.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 4: MARKET GAP -->
+<div class="slide" data-slide="4">
+  <div class="slide-inner">
+    <span class="slide-label animate-in">Gap Analysis</span>
+    <h2 class="slide-title animate-in delay-1">Market Gap &amp; Our Solution</h2>
+    <div class="gold-line animate-in delay-1"></div>
+    <div class="two-col animate-in delay-2">
+      <div>
+        <h3 class="section-title" style="color:var(--crimson-light);">Current Challenges</h3>
+        <div class="card card-dark" style="margin-bottom:12px;">
+          <h4 class="card-title">Limited Access</h4>
+          <p class="body-text">No licensed primary stem cell facilities in GCC. Patients must travel to Europe or Japan — two trips required.</p>
+        </div>
+        <div class="card card-dark" style="margin-bottom:12px;">
+          <h4 class="card-title">Safety Concerns</h4>
+          <p class="body-text">Donor cell treatments carry rejection risk. Limited regulatory oversight and quality inconsistency.</p>
+        </div>
+        <div class="card card-dark">
+          <h4 class="card-title">Trust Deficit</h4>
+          <p class="body-text">Many failed attempts in market. Negative patient experiences and lack of credible alternatives.</p>
+        </div>
+      </div>
+      <div>
+        <h3 class="section-title">Our Solution</h3>
+        <div class="card" style="margin-bottom:12px; border-left:3px solid var(--gold);">
+          <h4 class="card-title">Local Licensed Facility</h4>
+          <p class="body-text">No travel needed — the only licensed primary stem cell laboratory in the Middle East.</p>
+        </div>
+        <div class="card" style="margin-bottom:12px; border-left:3px solid var(--gold);">
+          <h4 class="card-title">Autologous Cells</h4>
+          <p class="body-text">Patient's own cells — zero rejection risk. 2.2 billion cell extraction capability.</p>
+        </div>
+        <div class="card" style="border-left:3px solid var(--gold);">
+          <h4 class="card-title">Proven Track Record</h4>
+          <p class="body-text">8 years of Japanese excellence. 18,000+ successful cases with proprietary formula.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 5: UNIQUE POSITIONING -->
+<div class="slide" data-slide="5">
+  <div class="slide-inner">
+    <span class="slide-label animate-in">Brand Positioning</span>
+    <h2 class="slide-title animate-in delay-1">Three Pillars of Differentiation</h2>
+    <div class="gold-line animate-in delay-1"></div>
+    <div class="grid-3 animate-in delay-2">
+      <div class="pillar">
+        <div class="pillar-number">I</div>
+        <h4>Japanese Excellence</h4>
+        <p>8 years of proven results. 18,000+ successful cases. Proprietary extraction formula. Japanese precision and quality.</p>
+      </div>
+      <div class="pillar">
+        <div class="pillar-number">II</div>
+        <h4>Autologous Approach</h4>
+        <p>Patient's own cells — no rejection. 2.2 billion cell extraction. Proprietary treatment formula. Maximum safety profile.</p>
+      </div>
+      <div class="pillar">
+        <div class="pillar-number">III</div>
+        <h4>Local Access</h4>
+        <p>Licensed facility in UAE. No travel required for GCC residents. Single location convenience. Japanese doctors on-site.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 6: COMPETITIVE LANDSCAPE -->
+<div class="slide" data-slide="6">
+  <div class="slide-inner">
+    <span class="slide-label animate-in">Competitive Analysis</span>
+    <h2 class="slide-title animate-in delay-1">Competitive Landscape</h2>
+    <div class="gold-line animate-in delay-1"></div>
+    <div class="animate-in delay-2">
+      <table class="data-table">
+        <thead>
+          <tr><th>Factor</th><th>HELENE JAPANESE</th><th>Current Market</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Cell Source</td><td class="highlight">Autologous (own cells)</td><td>Mostly donor cells</td></tr>
+          <tr><td>Rejection Risk</td><td class="highlight">Zero</td><td>Possible</td></tr>
+          <tr><td>Track Record</td><td class="highlight">18,000+ cases</td><td>Limited / undisclosed</td></tr>
+          <tr><td>Technology</td><td class="highlight">Proprietary Japanese</td><td>Standard protocols</td></tr>
+          <tr><td>Licensing</td><td class="highlight">Primary license</td><td>Secondary / none</td></tr>
+          <tr><td>Travel Required</td><td class="highlight">No</td><td>Yes (Europe / Japan)</td></tr>
+          <tr><td>Treatment Time</td><td class="highlight">Single visit</td><td>Multiple trips</td></tr>
+          <tr><td>Medical Team</td><td class="highlight">Japanese specialists</td><td>Varied credentials</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 7: TARGET AUDIENCE -->
+<div class="slide" data-slide="7">
+  <div class="slide-inner">
+    <span class="slide-label animate-in">Audience</span>
+    <h2 class="slide-title animate-in delay-1">Target Audience Personas</h2>
+    <div class="gold-line animate-in delay-1"></div>
+    <div class="grid-3 animate-in delay-2">
+      <div class="card">
+        <span class="badge badge-gold">Primary</span>
+        <h4 class="card-title" style="margin-top:12px;">UHNW Individual</h4>
+        <ul class="feature-list" style="font-size:13px;">
+          <li>Age: 40–65</li>
+          <li>Net Worth: $5M+</li>
+          <li>Health-conscious, early adopter</li>
+          <li>Values quality, safety, exclusivity</li>
+          <li>Media: LinkedIn, Instagram, Private clubs</li>
+        </ul>
+      </div>
+      <div class="card">
+        <span class="badge badge-navy">Secondary</span>
+        <h4 class="card-title" style="margin-top:12px;">Medical Professional</h4>
+        <ul class="feature-list" style="font-size:13px;">
+          <li>Dermatology, Orthopedics, Anti-aging</li>
+          <li>Referring physician or practice owner</li>
+          <li>Values clinical evidence</li>
+          <li>Media: LinkedIn, Medical journals</li>
+          <li>Decision: Scientific validity, outcomes</li>
+        </ul>
+      </div>
+      <div class="card">
+        <span class="badge badge-crimson">Tertiary</span>
+        <h4 class="card-title" style="margin-top:12px;">Concierge / Wealth Advisor</h4>
+        <ul class="feature-list" style="font-size:13px;">
+          <li>Private client service provider</li>
+          <li>UHNW client base</li>
+          <li>Values trust and results</li>
+          <li>Media: Professional networks, events</li>
+          <li>Decision: Client satisfaction, reliability</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 8: STRATEGIC GOALS -->
+<div class="slide" data-slide="8">
+  <div class="slide-inner">
+    <span class="slide-label animate-in">Goals</span>
+    <h2 class="slide-title animate-in delay-1">24-Month Strategic Objectives</h2>
+    <div class="gold-line animate-in delay-1"></div>
+    <div class="animate-in delay-2">
+      <table class="data-table">
+        <thead>
+          <tr><th>Metric</th><th>Year 1</th><th>Year 2</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Market Share</td><td>15%</td><td class="highlight">35%</td></tr>
+          <tr><td>Brand Awareness (Aided)</td><td>40%</td><td class="highlight">70%</td></tr>
+          <tr><td>Monthly Procedures</td><td>20</td><td class="highlight">50</td></tr>
+          <tr><td>Physician Referrals</td><td>100</td><td class="highlight">300</td></tr>
+          <tr><td>Revenue</td><td>$5M</td><td class="highlight">$15M–$25M</td></tr>
+          <tr><td>Market Position</td><td>Top 3</td><td class="highlight">#1 Leader</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 9: BRAND POSITIONING -->
+<div class="slide" data-slide="9">
+  <div class="slide-inner">
+    <span class="slide-label animate-in">Brand</span>
+    <h2 class="slide-title animate-in delay-1">Brand Positioning &amp; Messaging</h2>
+    <div class="gold-line animate-in delay-1"></div>
+    <div class="two-col animate-in delay-2">
+      <div>
+        <h3 class="section-title">Tagline</h3>
+        <p style="font-family:'Playfair Display',serif; font-size:28px; color:var(--gold); font-style:italic; margin-bottom:24px; line-height:1.4;">
+          "Your Cells. Your Renewal.<br>Your Region."
+        </p>
+        <h3 class="section-title">Brand Essence</h3>
+        <ul class="check-list">
+          <li>Precision — Japanese heritage</li>
+          <li>Innovation — Proprietary technology</li>
+          <li>Trust — Proven track record</li>
+          <li>Accessibility — Local convenience</li>
+          <li>Safety — Autologous approach</li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="section-title">Key Messages</h3>
+        <div class="card card-accent" style="margin-bottom:10px;">
+          <p class="body-text" style="font-style:italic;">"Precision regenerative medicine from Japan, now in the UAE"</p>
+        </div>
+        <div class="card card-accent" style="margin-bottom:10px;">
+          <p class="body-text" style="font-style:italic;">"18,000 transformations. 8 years of excellence. Now accessible."</p>
+        </div>
+        <div class="card card-accent" style="margin-bottom:10px;">
+          <p class="body-text" style="font-style:italic;">"The only licensed primary stem cell laboratory in the Middle East"</p>
+        </div>
+        <div class="card card-accent">
+          <p class="body-text" style="font-style:italic;">"Eliminate travel. Eliminate risk. Embrace renewal."</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 10: PHASE OVERVIEW -->
+<div class="slide" data-slide="10">
+  <div class="slide-inner">
+    <span class="slide-label animate-in">Strategy</span>
+    <h2 class="slide-title animate-in delay-1">4-Phase Implementation Roadmap</h2>
+    <div class="gold-line animate-in delay-1"></div>
+    <div class="phase-bar animate-in delay-2">
+      <div class="seg seg-1"></div><div class="seg seg-2"></div>
+      <div class="seg seg-3"></div><div class="seg seg-3"></div>
+      <div class="seg seg-4"></div><div class="seg seg-4"></div>
+      <div class="seg seg-4"></div><div class="seg seg-4"></div>
+    </div>
+    <div class="grid-4 animate-in delay-3">
+      <div class="card card-sm" style="border-top:3px solid var(--gold-dark);">
+        <span class="badge badge-gold" style="margin-bottom:8px;">Phase 1</span>
+        <h4 class="card-title">Pre-Launch</h4>
+        <p class="body-text" style="font-size:13px;">Months 1–2<br>Foundation building during license approval</p>
+        <p style="font-size:13px; color:var(--gold); font-weight:600; margin-top:8px;">$101K–$163K</p>
+      </div>
+      <div class="card card-sm" style="border-top:3px solid var(--gold);">
+        <span class="badge badge-gold" style="margin-bottom:8px;">Phase 2</span>
+        <h4 class="card-title">Soft Launch</h4>
+        <p class="body-text" style="font-size:13px;">Months 3–4<br>Test and optimize marketing channels</p>
+        <p style="font-size:13px; color:var(--gold); font-weight:600; margin-top:8px;">$183K–$287K</p>
+      </div>
+      <div class="card card-sm" style="border-top:3px solid var(--gold-light);">
+        <span class="badge badge-gold" style="margin-bottom:8px;">Phase 3</span>
+        <h4 class="card-title">Full Launch</h4>
+        <p class="body-text" style="font-size:13px;">Months 5–8<br>Scale successful tactics, expand reach</p>
+        <p style="font-size:13px; color:var(--gold); font-weight:600; margin-top:8px;">$323K–$542K</p>
+      </div>
+      <div class="card card-sm" style="border-top:3px solid var(--crimson);">
+        <span class="badge badge-crimson" style="margin-bottom:8px;">Phase 4</span>
+        <h4 class="card-title">Expansion</h4>
+        <p class="body-text" style="font-size:13px;">Months 9–24<br>Regional dominance &amp; market leadership</p>
+        <p style="font-size:13px; color:var(--gold); font-weight:600; margin-top:8px;">$2.96M–$4.04M</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 11: PHASE 1 DETAIL -->
+<div class="slide" data-slide="11">
+  <div class="slide-inner">
+    <span class="slide-label animate-in">Phase 1</span>
+    <h2 class="slide-title animate-in delay-1">Pre-Launch Foundation</h2>
+    <p class="slide-subtitle animate-in delay-1">Months 1–2 — During License Approval</p>
+    <div class="gold-line animate-in delay-1"></div>
+    <div class="grid-3 animate-in delay-2">
+      <div class="card">
+        <h4 class="card-title">Digital Infrastructure</h4>
+        <ul class="check-list" style="font-size:13px;">
+          <li>Multilingual website (EN/AR/JP)</li>
+          <li>Patient journey simulator</li>
+          <li>Social media accounts setup</li>
+          <li>CRM &amp; analytics implementation</li>
+          <li>Content calendar (3-month)</li>
+        </ul>
+        <p style="font-size:13px; color:var(--gold); font-weight:600; margin-top:12px;">$36K–$58K</p>
+      </div>
+      <div class="card">
+        <h4 class="card-title">Brand Assets</h4>
+        <ul class="check-list" style="font-size:13px;">
+          <li>Brand guidelines (40–60 pages)</li>
+          <li>Facility photography (200+ images)</li>
+          <li>3D stem cell process animation</li>
+          <li>Doctor profile videos</li>
+          <li>Patient testimonials (Japan)</li>
+        </ul>
+        <p style="font-size:13px; color:var(--gold); font-weight:600; margin-top:12px;">$40K–$65K</p>
+      </div>
+      <div class="card">
+        <h4 class="card-title">Strategic Partnerships</h4>
+        <ul class="check-list" style="font-size:13px;">
+          <li>Luxury hotel partnerships</li>
+          <li>Premium wellness centers</li>
+          <li>Private aviation companies</li>
+          <li>Concierge services</li>
+          <li>200+ physician target list</li>
+        </ul>
+        <p style="font-size:13px; color:var(--gold); font-weight:600; margin-top:12px;">$25K–$40K</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 12: PHASE 2 DETAIL -->
+<div class="slide" data-slide="12">
+  <div class="slide-inner">
+    <span class="slide-label animate-in">Phase 2</span>
+    <h2 class="slide-title animate-in delay-1">Soft Launch Activation</h2>
+    <p class="slide-subtitle animate-in delay-1">Months 3–4 — Post-License Approval</p>
+    <div class="gold-line animate-in delay-1"></div>
+    <div class="grid-2 animate-in delay-2">
+      <div class="card">
+        <h4 class="card-title">Digital Marketing</h4>
+        <ul class="check-list" style="font-size:13px;">
+          <li>Instagram: 5–7 posts/week + daily stories</li>
+          <li>LinkedIn: 2 thought leadership articles/week</li>
+          <li>Google Ads: High-intent keywords</li>
+          <li>Meta Ads: Geo-targeted UAE, Saudi, Kuwait, Qatar</li>
+          <li>3–5 micro-influencer partnerships</li>
+          <li>SEO-optimized blog launch</li>
+        </ul>
+        <p style="font-size:13px; color:var(--gold); font-weight:600; margin-top:12px;">$33K–$50K/month</p>
+      </div>
+      <div class="card">
+        <h4 class="card-title">PR &amp; Media</h4>
+        <ul class="check-list" style="font-size:13px;">
+          <li>Press release: Market entry announcement</li>
+          <li>Exclusive facility tours for media</li>
+          <li>Gulf News, The National, Arabian Business</li>
+          <li>Esquire ME, Harper's Bazaar Arabia</li>
+          <li>Expert commentary positioning</li>
+          <li>Target: 10+ media placements</li>
+        </ul>
+        <p style="font-size:13px; color:var(--gold); font-weight:600; margin-top:12px;">$8K–$12K/month</p>
+      </div>
+      <div class="card">
+        <h4 class="card-title">VIP Preview Events</h4>
+        <ul class="check-list" style="font-size:13px;">
+          <li>Exclusive facility tours</li>
+          <li>Educational seminars with Japanese doctors</li>
+          <li>100–150 guests per event</li>
+          <li>Dubai clinic + Abu Dhabi facility</li>
+          <li>1 major event per month</li>
+        </ul>
+        <p style="font-size:13px; color:var(--gold); font-weight:600; margin-top:12px;">$15K–$25K/event</p>
+      </div>
+      <div class="card">
+        <h4 class="card-title">Medical Community</h4>
+        <ul class="check-list" style="font-size:13px;">
+          <li>Private roundtable dinners (20–30 doctors)</li>
+          <li>CME sessions</li>
+          <li>Hospital partnership exploration</li>
+          <li>2 events per month</li>
+          <li>Clinical data presentations</li>
+        </ul>
+        <p style="font-size:13px; color:var(--gold); font-weight:600; margin-top:12px;">$5K–$8K/month</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 13: PHASE 3 DETAIL -->
+<div class="slide" data-slide="13">
+  <div class="slide-inner">
+    <span class="slide-label animate-in">Phase 3</span>
+    <h2 class="slide-title animate-in delay-1">Full Launch &amp; Scale</h2>
+    <p class="slide-subtitle animate-in delay-1">Months 5–8 — Market Penetration</p>
+    <div class="gold-line animate-in delay-1"></div>
+    <div class="grid-3 animate-in delay-2">
+      <div class="card">
+        <h4 class="card-title">Amplified Digital</h4>
+        <ul class="check-list" style="font-size:13px;">
+          <li>Programmatic advertising</li>
+          <li>2–3 macro-influencers (500K–2M)</li>
+          <li>SEO blog: 3 articles/week</li>
+          <li>Podcast sponsorships</li>
+          <li>Video documentary series</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h4 class="card-title">Strategic Events</h4>
+        <ul class="check-list" style="font-size:13px;">
+          <li>Dubai World Cup sponsorship</li>
+          <li>Abu Dhabi Grand Prix presence</li>
+          <li>Arab Health conference</li>
+          <li>Quarterly wellness retreats</li>
+          <li>Private yacht events</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h4 class="card-title">Referral Programs</h4>
+        <ul class="check-list" style="font-size:13px;">
+          <li>Patient referral incentives</li>
+          <li>Doctor referral program</li>
+          <li>Concierge partnerships</li>
+          <li>Family office networks</li>
+          <li>Commission-based structure</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 14: PHASE 4 DETAIL -->
+<div class="slide" data-slide="14">
+  <div class="slide-inner">
+    <span class="slide-label animate-in">Phase 4</span>
+    <h2 class="slide-title animate-in delay-1">Expansion &amp; Dominance</h2>
+    <p class="slide-subtitle animate-in delay-1">Months 9–24 — Regional Leadership</p>
+    <div class="gold-line animate-in delay-1"></div>
+    <div class="grid-2 animate-in delay-2">
+      <div>
+        <h3 class="section-title">Geographic Expansion</h3>
+        <div class="timeline">
+          <div class="timeline-item">
+            <div class="tl-label">Months 9–12</div>
+            <div class="tl-text">Saudi Arabia — Riyadh &amp; Jeddah targeted campaigns, local influencers, physician network</div>
+          </div>
+          <div class="timeline-item">
+            <div class="tl-label">Months 10–14</div>
+            <div class="tl-text">Kuwait, Qatar, Bahrain — Localized campaigns, VIP events, premium medical center partnerships</div>
+          </div>
+          <div class="timeline-item">
+            <div class="tl-label">Months 18–24</div>
+            <div class="tl-text">Egypt &amp; Levant — Medical tourism positioning, luxury travel agency partnerships</div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <h3 class="section-title">Thought Leadership</h3>
+        <div class="card" style="margin-bottom:12px;">
+          <h4 class="card-title">Speaking Circuit</h4>
+          <p class="body-text" style="font-size:13px;">TED-style talks, medical conferences, luxury lifestyle events, business forums</p>
+        </div>
+        <div class="card" style="margin-bottom:12px;">
+          <h4 class="card-title">Publications</h4>
+          <p class="body-text" style="font-size:13px;">White papers, case studies, collaborative research, media appearances</p>
+        </div>
+        <div class="card">
+          <h4 class="card-title">Advanced Digital</h4>
+          <p class="body-text" style="font-size:13px;">Multi-touch attribution, CRM automation, video marketing expansion, retargeting sophistication</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 15: DIGITAL STRATEGY -->
+<div class="slide" data-slide="15">
+  <div class="slide-inner">
+    <span class="slide-label animate-in">Digital</span>
+    <h2 class="slide-title animate-in delay-1">Digital Marketing Strategy</h2>
+    <div class="gold-line animate-in delay-1"></div>
+    <div class="animate-in delay-2">
+      <table class="data-table">
+        <thead>
+          <tr><th>Platform</th><th>Purpose</th><th>Content Type</th><th>Monthly Budget</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="highlight">Instagram</td><td>Brand awareness, engagement</td><td>Visual, video, stories</td><td>$8K–$12K</td></tr>
+          <tr><td class="highlight">LinkedIn</td><td>Thought leadership, B2B</td><td>Articles, professional</td><td>$3K–$5K</td></tr>
+          <tr><td class="highlight">YouTube</td><td>Education, trust building</td><td>Documentaries, tutorials</td><td>$5K–$8K</td></tr>
+          <tr><td class="highlight">Google Ads</td><td>Lead generation</td><td>Search, display, video</td><td>$10K–$15K</td></tr>
+          <tr><td class="highlight">Meta Ads</td><td>Awareness, retargeting</td><td>Multi-format</td><td>$12K–$18K</td></tr>
+          <tr><td class="highlight">TikTok</td><td>Awareness (curated)</td><td>Short-form video</td><td>$2K–$4K</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 16: CONTENT STRATEGY -->
+<div class="slide" data-slide="16">
+  <div class="slide-inner">
+    <span class="slide-label animate-in">Content</span>
+    <h2 class="slide-title animate-in delay-1">Content Strategy &amp; Pillars</h2>
+    <div class="gold-line animate-in delay-1"></div>
+    <div class="two-col animate-in delay-2">
+      <div>
+        <h3 class="section-title">Content Pillars</h3>
+        <div class="budget-bar-wrap">
+          <div class="budget-bar-label"><span>Science &amp; Technology</span><span>30%</span></div>
+          <div class="budget-bar"><div class="budget-bar-fill" style="width:30%"></div></div>
+        </div>
+        <div class="budget-bar-wrap">
+          <div class="budget-bar-label"><span>Patient Transformation</span><span>25%</span></div>
+          <div class="budget-bar"><div class="budget-bar-fill" style="width:25%"></div></div>
+        </div>
+        <div class="budget-bar-wrap">
+          <div class="budget-bar-label"><span>Lifestyle &amp; Longevity</span><span>20%</span></div>
+          <div class="budget-bar"><div class="budget-bar-fill" style="width:20%"></div></div>
+        </div>
+        <div class="budget-bar-wrap">
+          <div class="budget-bar-label"><span>Brand &amp; Heritage</span><span>15%</span></div>
+          <div class="budget-bar"><div class="budget-bar-fill" style="width:15%"></div></div>
+        </div>
+        <div class="budget-bar-wrap">
+          <div class="budget-bar-label"><span>Community &amp; Engagement</span><span>10%</span></div>
+          <div class="budget-bar"><div class="budget-bar-fill" style="width:10%"></div></div>
+        </div>
+      </div>
+      <div>
+        <h3 class="section-title">Weekly Rhythm</h3>
+        <div class="card card-sm" style="margin-bottom:6px;"><strong style="color:var(--gold);">Mon</strong> — Science &amp; Process Education</div>
+        <div class="card card-sm" style="margin-bottom:6px;"><strong style="color:var(--gold);">Tue</strong> — Lifestyle Integration</div>
+        <div class="card card-sm" style="margin-bottom:6px;"><strong style="color:var(--gold);">Wed</strong> — Team &amp; Facility Spotlight</div>
+        <div class="card card-sm" style="margin-bottom:6px;"><strong style="color:var(--gold);">Thu</strong> — Patient Perspectives</div>
+        <div class="card card-sm" style="margin-bottom:6px;"><strong style="color:var(--gold);">Fri</strong> — Wellness &amp; Longevity Tips</div>
+        <div class="card card-sm"><strong style="color:var(--gold);">Weekend</strong> — Behind-the-Scenes</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 17: SOCIAL MEDIA ROADMAP -->
+<div class="slide" data-slide="17">
+  <div class="slide-inner">
+    <span class="slide-label animate-in">Social Media</span>
+    <h2 class="slide-title animate-in delay-1">Year 1 Social Media Roadmap</h2>
+    <div class="gold-line animate-in delay-1"></div>
+    <div class="animate-in delay-2">
+      <table class="data-table">
+        <thead><tr><th>Month</th><th>Theme</th><th>Focus</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>Introduction</td><td>Brand launch, awareness building</td></tr>
+          <tr><td>2</td><td>Japanese Heritage</td><td>Excellence, precision, trust</td></tr>
+          <tr><td>3</td><td>Science Education</td><td>How it works, safety profile</td></tr>
+          <tr><td>4</td><td>Patient Stories</td><td>Transformations, results</td></tr>
+          <tr><td>5</td><td>Lifestyle Integration</td><td>Wellness, longevity</td></tr>
+          <tr><td>6</td><td>Medical Expertise</td><td>Doctors, credentials</td></tr>
+          <tr><td>7–8</td><td>Community &amp; Expansion</td><td>Engagement, UGC, regional growth</td></tr>
+          <tr><td>9–12</td><td>Dominance</td><td>Leadership positioning, scaling</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 18: EVENT STRATEGY -->
+<div class="slide" data-slide="18">
+  <div class="slide-inner">
+    <span class="slide-label animate-in">Events</span>
+    <h2 class="slide-title animate-in delay-1">Event Strategy Portfolio</h2>
+    <div class="gold-line animate-in delay-1"></div>
+    <div class="animate-in delay-2">
+      <table class="data-table">
+        <thead><tr><th>Event Type</th><th>Frequency</th><th>Audience</th><th>Budget</th></tr></thead>
+        <tbody>
+          <tr><td>VIP Preview Events</td><td>Monthly</td><td>100–150 UHNW</td><td>$15K–$25K each</td></tr>
+          <tr><td>Physician Roundtables</td><td>Bi-monthly</td><td>20–30 doctors</td><td>$5K–$8K each</td></tr>
+          <tr><td>CME Sessions</td><td>Quarterly</td><td>50–100 physicians</td><td>$8K–$12K each</td></tr>
+          <tr><td>Wellness Retreats</td><td>Quarterly</td><td>20–30 guests</td><td>$20K–$35K each</td></tr>
+          <tr><td>Luxury Sponsorships</td><td>Quarterly</td><td>Various</td><td>$50K–$100K each</td></tr>
+          <tr><td>Medical Conferences</td><td>Annual</td><td>Industry professionals</td><td>$40K–$60K each</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 19: PARTNERSHIPS -->
+<div class="slide" data-slide="19">
+  <div class="slide-inner">
+    <span class="slide-label animate-in">Partnerships</span>
+    <h2 class="slide-title animate-in delay-1">Strategic Partnership Tiers</h2>
+    <div class="gold-line animate-in delay-1"></div>
+    <div class="grid-3 animate-in delay-2">
+      <div class="card" style="border-top:3px solid var(--gold);">
+        <span class="badge badge-gold">Tier 1 — Immediate</span>
+        <h4 class="card-title" style="margin-top:12px;">Months 1–4</h4>
+        <ul class="feature-list" style="font-size:13px;">
+          <li>Burj Al Arab, Atlantis, Four Seasons</li>
+          <li>Premium wellness centers</li>
+          <li>Exclusive member clubs</li>
+          <li>Emirates Executive, Jetex</li>
+          <li>Luxury concierge services</li>
+        </ul>
+      </div>
+      <div class="card" style="border-top:3px solid var(--gold-light);">
+        <span class="badge badge-navy">Tier 2 — Development</span>
+        <h4 class="card-title" style="margin-top:12px;">Months 6–12</h4>
+        <ul class="feature-list" style="font-size:13px;">
+          <li>Premium insurance providers</li>
+          <li>Family office networks</li>
+          <li>Medical tourism facilitators</li>
+          <li>High-end fitness clubs</li>
+          <li>Wealth management firms</li>
+        </ul>
+      </div>
+      <div class="card" style="border-top:3px solid var(--crimson);">
+        <span class="badge badge-crimson">Tier 3 — Expansion</span>
+        <h4 class="card-title" style="margin-top:12px;">Year 2</h4>
+        <ul class="feature-list" style="font-size:13px;">
+          <li>International wellness brands</li>
+          <li>Anti-aging product lines</li>
+          <li>Longevity research institutions</li>
+          <li>Medical device companies</li>
+          <li>Regional hospital networks</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 20: PR STRATEGY -->
+<div class="slide" data-slide="20">
+  <div class="slide-inner">
+    <span class="slide-label animate-in">PR &amp; Media</span>
+    <h2 class="slide-title animate-in delay-1">PR &amp; Media Strategy</h2>
+    <div class="gold-line animate-in delay-1"></div>
+    <div class="two-col animate-in delay-2">
+      <div>
+        <h3 class="section-title">Target Publications</h3>
+        <ul class="feature-list">
+          <li>Gulf News, The National, Arabian Business</li>
+          <li>Esquire ME, Harper's Bazaar Arabia</li>
+          <li>Medical journals &amp; publications</li>
+          <li>International health media</li>
+          <li>Luxury lifestyle outlets</li>
+        </ul>
+        <div style="margin-top:20px;">
+          <h3 class="section-title">Year 1 Target</h3>
+          <div class="card" style="text-align:center;">
+            <div class="stat-value">50+</div>
+            <div class="stat-label">Media Placements</div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <h3 class="section-title">Key Activities</h3>
+        <div class="card card-accent" style="margin-bottom:10px;">
+          <p class="body-text" style="font-size:13px;">Press releases &amp; market entry announcements</p>
+        </div>
+        <div class="card card-accent" style="margin-bottom:10px;">
+          <p class="body-text" style="font-size:13px;">Exclusive facility tours for select journalists</p>
+        </div>
+        <div class="card card-accent" style="margin-bottom:10px;">
+          <p class="body-text" style="font-size:13px;">Expert commentary &amp; thought leadership placement</p>
+        </div>
+        <div class="card card-accent" style="margin-bottom:10px;">
+          <p class="body-text" style="font-size:13px;">Crisis management preparation &amp; protocols</p>
+        </div>
+        <div class="card card-accent">
+          <p class="body-text" style="font-size:13px;">PR agency retainer: $8K–$12K/month</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 21: BUDGET YEAR 1 -->
+<div class="slide" data-slide="21">
+  <div class="slide-inner">
+    <span class="slide-label animate-in">Budget</span>
+    <h2 class="slide-title animate-in delay-1">Year 1 Budget Allocation</h2>
+    <div class="gold-line animate-in delay-1"></div>
+    <div class="two-col animate-in delay-2">
+      <div>
+        <div class="budget-bar-wrap">
+          <div class="budget-bar-label"><span>Digital Marketing (30%)</span><span>$180K–$280K</span></div>
+          <div class="budget-bar"><div class="budget-bar-fill" style="width:30%"></div></div>
+        </div>
+        <div class="budget-bar-wrap">
+          <div class="budget-bar-label"><span>Events &amp; Activations (25%)</span><span>$150K–$250K</span></div>
+          <div class="budget-bar"><div class="budget-bar-fill" style="width:25%"></div></div>
+        </div>
+        <div class="budget-bar-wrap">
+          <div class="budget-bar-label"><span>Content Production (20%)</span><span>$120K–$180K</span></div>
+          <div class="budget-bar"><div class="budget-bar-fill" style="width:20%"></div></div>
+        </div>
+        <div class="budget-bar-wrap">
+          <div class="budget-bar-label"><span>PR &amp; Communications (16%)</span><span>$100K–$150K</span></div>
+          <div class="budget-bar"><div class="budget-bar-fill" style="width:16%"></div></div>
+        </div>
+        <div class="budget-bar-wrap">
+          <div class="budget-bar-label"><span>Technology &amp; Tools (10%)</span><span>$60K–$90K</span></div>
+          <div class="budget-bar"><div class="budget-bar-fill" style="width:10%"></div></div>
+        </div>
+        <div class="budget-bar-wrap">
+          <div class="budget-bar-label"><span>Contingency (15%)</span><span>$90K–$150K</span></div>
+          <div class="budget-bar"><div class="budget-bar-fill" style="width:15%"></div></div>
+        </div>
+      </div>
+      <div style="display:flex; align-items:center; justify-content:center;">
+        <div class="card" style="text-align:center; padding:40px;">
+          <p style="font-size:12px; letter-spacing:3px; text-transform:uppercase; color:var(--text-muted); margin-bottom:8px;">Total Year 1</p>
+          <div class="stat-value" style="font-size:48px;">$790K</div>
+          <p style="color:var(--text-secondary); font-size:14px; margin-top:4px;">to $1.22M</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 22: BUDGET YEAR 2 -->
+<div class="slide" data-slide="22">
+  <div class="slide-inner">
+    <span class="slide-label animate-in">Budget</span>
+    <h2 class="slide-title animate-in delay-1">Year 2 Budget Allocation</h2>
+    <div class="gold-line animate-in delay-1"></div>
+    <div class="two-col animate-in delay-2">
+      <div>
+        <div class="budget-bar-wrap">
+          <div class="budget-bar-label"><span>Digital Marketing (33%)</span><span>$400K–$600K</span></div>
+          <div class="budget-bar"><div class="budget-bar-fill" style="width:33%"></div></div>
+        </div>
+        <div class="budget-bar-wrap">
+          <div class="budget-bar-label"><span>Regional Expansion (25%)</span><span>$300K–$450K</span></div>
+          <div class="budget-bar"><div class="budget-bar-fill" style="width:25%"></div></div>
+        </div>
+        <div class="budget-bar-wrap">
+          <div class="budget-bar-label"><span>Events &amp; Activations (21%)</span><span>$250K–$400K</span></div>
+          <div class="budget-bar"><div class="budget-bar-fill" style="width:21%"></div></div>
+        </div>
+        <div class="budget-bar-wrap">
+          <div class="budget-bar-label"><span>Thought Leadership (10%)</span><span>$120K–$180K</span></div>
+          <div class="budget-bar"><div class="budget-bar-fill" style="width:10%"></div></div>
+        </div>
+        <div class="budget-bar-wrap">
+          <div class="budget-bar-label"><span>Technology &amp; Automation (7%)</span><span>$80K–$120K</span></div>
+          <div class="budget-bar"><div class="budget-bar-fill" style="width:7%"></div></div>
+        </div>
+      </div>
+      <div style="display:flex; align-items:center; justify-content:center;">
+        <div class="card" style="text-align:center; padding:40px;">
+          <p style="font-size:12px; letter-spacing:3px; text-transform:uppercase; color:var(--text-muted); margin-bottom:8px;">Total Year 2</p>
+          <div class="stat-value" style="font-size:48px;">$1.2M</div>
+          <p style="color:var(--text-secondary); font-size:14px; margin-top:4px;">to $1.8M</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 23: 24-MONTH BUDGET SUMMARY -->
+<div class="slide" data-slide="23">
+  <div class="slide-inner">
+    <span class="slide-label animate-in">Investment</span>
+    <h2 class="slide-title animate-in delay-1">24-Month Investment Summary</h2>
+    <div class="gold-line animate-in delay-1"></div>
+    <div class="animate-in delay-2">
+      <table class="data-table">
+        <thead><tr><th>Phase</th><th>Timeline</th><th>Minimum</th><th>Maximum</th></tr></thead>
+        <tbody>
+          <tr><td>Phase 1: Pre-Launch</td><td>Months 1–2</td><td>$101,000</td><td>$163,000</td></tr>
+          <tr><td>Phase 2: Soft Launch</td><td>Months 3–4</td><td>$183,000</td><td>$287,000</td></tr>
+          <tr><td>Phase 3: Full Launch</td><td>Months 5–8</td><td>$323,000</td><td>$542,000</td></tr>
+          <tr><td>Phase 4: Expansion</td><td>Months 9–24</td><td>$2,960,000</td><td>$4,040,000</td></tr>
+          <tr style="font-weight:700;"><td class="highlight">GRAND TOTAL</td><td class="highlight">24 Months</td><td class="highlight">$3,567,000</td><td class="highlight">$5,032,000</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 24: KPI DIGITAL -->
+<div class="slide" data-slide="24">
+  <div class="slide-inner">
+    <span class="slide-label animate-in">KPIs</span>
+    <h2 class="slide-title animate-in delay-1">Digital Performance KPIs</h2>
+    <div class="gold-line animate-in delay-1"></div>
+    <div class="animate-in delay-2">
+      <table class="data-table">
+        <thead><tr><th>Metric</th><th>Month 6</th><th>Month 12</th><th>Month 24</th></tr></thead>
+        <tbody>
+          <tr><td>Website Visitors</td><td>5,000/mo</td><td>15,000/mo</td><td class="highlight">50,000/mo</td></tr>
+          <tr><td>Instagram Followers</td><td>15,000</td><td>50,000</td><td class="highlight">150,000</td></tr>
+          <tr><td>LinkedIn Followers</td><td>5,000</td><td>15,000</td><td class="highlight">40,000</td></tr>
+          <tr><td>YouTube Subscribers</td><td>8,000</td><td>25,000</td><td class="highlight">75,000</td></tr>
+          <tr><td>Email Subscribers</td><td>2,000</td><td>8,000</td><td class="highlight">25,000</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 25: KPI BUSINESS -->
+<div class="slide" data-slide="25">
+  <div class="slide-inner">
+    <span class="slide-label animate-in">KPIs</span>
+    <h2 class="slide-title animate-in delay-1">Business Performance KPIs</h2>
+    <div class="gold-line animate-in delay-1"></div>
+    <div class="animate-in delay-2">
+      <table class="data-table">
+        <thead><tr><th>Metric</th><th>Month 6</th><th>Month 12</th><th>Month 24</th></tr></thead>
+        <tbody>
+          <tr><td>Monthly Consultations</td><td>20</td><td>60</td><td class="highlight">150</td></tr>
+          <tr><td>Monthly Procedures</td><td>5</td><td>20</td><td class="highlight">50</td></tr>
+          <tr><td>Conversion Rate</td><td>25%</td><td>33%</td><td class="highlight">40%</td></tr>
+          <tr><td>Patient Acquisition Cost</td><td>$5,000</td><td>$4,000</td><td class="highlight">$3,000</td></tr>
+          <tr><td>Customer Lifetime Value</td><td>$80,000</td><td>$100,000</td><td class="highlight">$120,000</td></tr>
+          <tr><td>Referral Rate</td><td>10%</td><td>25%</td><td class="highlight">40%</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 26: KPI BRAND -->
+<div class="slide" data-slide="26">
+  <div class="slide-inner">
+    <span class="slide-label animate-in">KPIs</span>
+    <h2 class="slide-title animate-in delay-1">Brand Health KPIs</h2>
+    <div class="gold-line animate-in delay-1"></div>
+    <div class="kpi-row animate-in delay-2">
+      <div class="kpi-item">
+        <div class="kpi-val">70%</div>
+        <div class="kpi-label">Aided Awareness (M24)</div>
+      </div>
+      <div class="kpi-item">
+        <div class="kpi-val">35%</div>
+        <div class="kpi-label">Unaided Awareness (M24)</div>
+      </div>
+      <div class="kpi-item">
+        <div class="kpi-val">75+</div>
+        <div class="kpi-label">Net Promoter Score</div>
+      </div>
+      <div class="kpi-item">
+        <div class="kpi-val">15</div>
+        <div class="kpi-label">Monthly Media Mentions</div>
+      </div>
+      <div class="kpi-item">
+        <div class="kpi-val">300</div>
+        <div class="kpi-label">Physician Referrals</div>
+      </div>
+      <div class="kpi-item">
+        <div class="kpi-val">50</div>
+        <div class="kpi-label">Partnership Agreements</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 27: MEASUREMENT FRAMEWORK -->
+<div class="slide" data-slide="27">
+  <div class="slide-inner">
+    <span class="slide-label animate-in">Measurement</span>
+    <h2 class="slide-title animate-in delay-1">Measurement Framework</h2>
+    <div class="gold-line animate-in delay-1"></div>
+    <div class="grid-4 animate-in delay-2">
+      <div class="card card-sm" style="border-top:3px solid var(--gold);">
+        <h4 class="card-title">Weekly</h4>
+        <ul class="feature-list" style="font-size:12px;">
+          <li>Social media performance</li>
+          <li>Ad spend &amp; results</li>
+          <li>Lead generation volume</li>
+          <li>Website traffic</li>
+        </ul>
+      </div>
+      <div class="card card-sm" style="border-top:3px solid var(--gold-light);">
+        <h4 class="card-title">Monthly</h4>
+        <ul class="feature-list" style="font-size:12px;">
+          <li>Channel comparison</li>
+          <li>Budget efficiency</li>
+          <li>Goal progress review</li>
+          <li>Competitive positioning</li>
+        </ul>
+      </div>
+      <div class="card card-sm" style="border-top:3px solid var(--crimson);">
+        <h4 class="card-title">Quarterly</h4>
+        <ul class="feature-list" style="font-size:12px;">
+          <li>Strategy review</li>
+          <li>Market share analysis</li>
+          <li>ROI assessment</li>
+          <li>Strategy refinement</li>
+        </ul>
+      </div>
+      <div class="card card-sm" style="border-top:3px solid var(--navy-light);">
+        <h4 class="card-title">Annual</h4>
+        <ul class="feature-list" style="font-size:12px;">
+          <li>Market leadership</li>
+          <li>Brand health audit</li>
+          <li>Objective achievement</li>
+          <li>Next year planning</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 28: RISK MITIGATION -->
+<div class="slide" data-slide="28">
+  <div class="slide-inner">
+    <span class="slide-label animate-in">Risk</span>
+    <h2 class="slide-title animate-in delay-1">Risk Mitigation Strategy</h2>
+    <div class="gold-line animate-in delay-1"></div>
+    <div class="grid-3 animate-in delay-2">
+      <div class="card">
+        <h4 class="card-title">Regulatory Compliance</h4>
+        <ul class="check-list" style="font-size:13px;">
+          <li>Legal review of all materials</li>
+          <li>Medical claims verification</li>
+          <li>Ongoing compliance monitoring</li>
+          <li>Patient consent management</li>
+          <li>Doctor credential verification</li>
+        </ul>
+        <p style="font-size:13px; color:var(--gold); font-weight:600; margin-top:12px;">$30K–$50K/year</p>
+      </div>
+      <div class="card">
+        <h4 class="card-title">Reputation Management</h4>
+        <ul class="check-list" style="font-size:13px;">
+          <li>24/7 social media monitoring</li>
+          <li>Crisis communication protocol</li>
+          <li>Patient satisfaction tracking</li>
+          <li>Online review management</li>
+          <li>Proactive communication</li>
+        </ul>
+        <p style="font-size:13px; color:var(--gold); font-weight:600; margin-top:12px;">$24K–$36K/year</p>
+      </div>
+      <div class="card">
+        <h4 class="card-title">Competitive Intelligence</h4>
+        <ul class="check-list" style="font-size:13px;">
+          <li>Weekly market monitoring</li>
+          <li>Competitor analysis</li>
+          <li>Technology tracking</li>
+          <li>Pricing intelligence</li>
+          <li>Partnership tracking</li>
+        </ul>
+        <p style="font-size:13px; color:var(--gold); font-weight:600; margin-top:12px;">$12K–$18K/year</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 29: LEGAL -->
+<div class="slide" data-slide="29">
+  <div class="slide-inner">
+    <span class="slide-label animate-in">Legal</span>
+    <h2 class="slide-title animate-in delay-1">Legal &amp; Compliance</h2>
+    <div class="gold-line animate-in delay-1"></div>
+    <div class="two-col animate-in delay-2">
+      <div>
+        <h3 class="section-title">UAE Advertising Regulations</h3>
+        <ul class="feature-list">
+          <li>No unsubstantiated superlative claims</li>
+          <li>Medical claims require verification</li>
+          <li>Patient testimonials need consent + disclaimers</li>
+          <li>Before/after images: strict guidelines</li>
+          <li>Pricing transparency requirements</li>
+          <li>Doctor credentials must be verifiable</li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="section-title">Compliance Actions</h3>
+        <div class="card card-accent" style="margin-bottom:10px;">
+          <p class="body-text" style="font-size:13px;">Legal review of all materials before launch</p>
+        </div>
+        <div class="card card-accent" style="margin-bottom:10px;">
+          <p class="body-text" style="font-size:13px;">Ongoing compliance monitoring system</p>
+        </div>
+        <div class="card card-accent" style="margin-bottom:10px;">
+          <p class="body-text" style="font-size:13px;">Staff training on advertising regulations</p>
+        </div>
+        <div class="card card-accent">
+          <p class="body-text" style="font-size:13px;">Regular audits and updates — $5K/month</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 30: TEAM STRUCTURE -->
+<div class="slide" data-slide="30">
+  <div class="slide-inner">
+    <span class="slide-label animate-in">Team</span>
+    <h2 class="slide-title animate-in delay-1">Team Structure</h2>
+    <div class="gold-line animate-in delay-1"></div>
+    <div class="two-col animate-in delay-2">
+      <div>
+        <h3 class="section-title">Core Marketing Team</h3>
+        <table class="data-table">
+          <thead><tr><th>Role</th><th>Timeline</th></tr></thead>
+          <tbody>
+            <tr><td>Marketing Director</td><td>Month 1</td></tr>
+            <tr><td>Digital Marketing Manager</td><td>Month 1</td></tr>
+            <tr><td>Content Manager</td><td>Month 1</td></tr>
+            <tr><td>Social Media Specialist</td><td>Month 2</td></tr>
+            <tr><td>Graphic Designer</td><td>Month 2</td></tr>
+            <tr><td>Video Producer</td><td>Month 3</td></tr>
+            <tr><td>PR / Comms Manager</td><td>Month 3</td></tr>
+            <tr><td>CRM Manager</td><td>Month 3</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div>
+        <h3 class="section-title">Agency Partners</h3>
+        <div class="card" style="margin-bottom:10px;">
+          <h4 class="card-title">Digital Marketing Agency</h4>
+          <p class="body-text" style="font-size:13px;">Luxury / medical specialization — $15K–$25K/mo</p>
+        </div>
+        <div class="card" style="margin-bottom:10px;">
+          <h4 class="card-title">PR Agency</h4>
+          <p class="body-text" style="font-size:13px;">Healthcare PR expertise — $8K–$12K/mo</p>
+        </div>
+        <div class="card" style="margin-bottom:10px;">
+          <h4 class="card-title">Production House</h4>
+          <p class="body-text" style="font-size:13px;">Medical content specialization — Project-based</p>
+        </div>
+        <div class="card">
+          <h4 class="card-title">Web Development</h4>
+          <p class="body-text" style="font-size:13px;">Ongoing maintenance — $3K–$5K/mo</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 31: TECHNOLOGY STACK -->
+<div class="slide" data-slide="31">
+  <div class="slide-inner">
+    <span class="slide-label animate-in">Technology</span>
+    <h2 class="slide-title animate-in delay-1">Technology Stack</h2>
+    <div class="gold-line animate-in delay-1"></div>
+    <div class="grid-3 animate-in delay-2">
+      <div class="card">
+        <h4 class="card-title">Core Platforms</h4>
+        <ul class="check-list" style="font-size:13px;">
+          <li>Website: Custom WordPress / Webflow</li>
+          <li>CRM: HubSpot Health Cloud</li>
+          <li>Email: ActiveCampaign</li>
+          <li>Booking: Calendly / Custom</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h4 class="card-title">Marketing Tools</h4>
+        <ul class="check-list" style="font-size:13px;">
+          <li>Social: Sprout Social</li>
+          <li>Analytics: GA4 + Hotjar</li>
+          <li>SEO: SEMrush / Ahrefs</li>
+          <li>Design: Adobe CC + Canva Pro</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h4 class="card-title">Advertising</h4>
+        <ul class="check-list" style="font-size:13px;">
+          <li>Meta Business Suite</li>
+          <li>Google Ads</li>
+          <li>Video: Vimeo / Wistia</li>
+          <li>Total: $3K–$5K/month</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 32: IMPLEMENTATION TIMELINE -->
+<div class="slide" data-slide="32">
+  <div class="slide-inner">
+    <span class="slide-label animate-in">Timeline</span>
+    <h2 class="slide-title animate-in delay-1">Implementation Timeline</h2>
+    <div class="gold-line animate-in delay-1"></div>
+    <div class="timeline animate-in delay-2">
+      <div class="timeline-item">
+        <div class="tl-label">Months 1–2</div>
+        <div class="tl-text">Foundation building — Website, brand assets, partnerships, team hiring (pre-license)</div>
+      </div>
+      <div class="timeline-item">
+        <div class="tl-label">Months 3–4</div>
+        <div class="tl-text">Soft launch activation — Social media, PR campaign, first VIP events, physician engagement</div>
+      </div>
+      <div class="timeline-item">
+        <div class="tl-label">Months 5–8</div>
+        <div class="tl-text">Full market penetration — Scaled campaigns, sponsorships, wellness retreats, referral programs</div>
+      </div>
+      <div class="timeline-item">
+        <div class="tl-label">Months 9–12</div>
+        <div class="tl-text">Optimization &amp; scaling — Saudi Arabia entry, performance optimization, team expansion</div>
+      </div>
+      <div class="timeline-item">
+        <div class="tl-label">Months 13–18</div>
+        <div class="tl-text">Regional expansion — Multi-market presence, Egypt/Levant planning, leadership building</div>
+      </div>
+      <div class="timeline-item">
+        <div class="tl-label">Months 19–24</div>
+        <div class="tl-text">Market leadership consolidation — #1 position, 50+ monthly procedures, 300+ physician referrals</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 33: CRITICAL SUCCESS FACTORS -->
+<div class="slide" data-slide="33">
+  <div class="slide-inner">
+    <span class="slide-label animate-in">Success Factors</span>
+    <h2 class="slide-title animate-in delay-1">7 Critical Success Factors</h2>
+    <div class="gold-line animate-in delay-1"></div>
+    <div class="grid-4 animate-in delay-2" style="grid-template-columns: 1fr 1fr 1fr 1fr;">
+      <div class="card card-sm" style="text-align:center;">
+        <div class="pillar-number" style="font-size:32px;">01</div>
+        <h4 class="card-title" style="font-size:13px;">Educational Authority</h4>
+        <p style="font-size:11px; color:var(--text-muted);">Trusted source for stem cell education</p>
+      </div>
+      <div class="card card-sm" style="text-align:center;">
+        <div class="pillar-number" style="font-size:32px;">02</div>
+        <h4 class="card-title" style="font-size:13px;">Japanese Heritage</h4>
+        <p style="font-size:11px; color:var(--text-muted);">18,000+ cases as proof of excellence</p>
+      </div>
+      <div class="card card-sm" style="text-align:center;">
+        <div class="pillar-number" style="font-size:32px;">03</div>
+        <h4 class="card-title" style="font-size:13px;">Luxury Experience</h4>
+        <p style="font-size:11px; color:var(--text-muted);">Every touchpoint reflects premium</p>
+      </div>
+      <div class="card card-sm" style="text-align:center;">
+        <div class="pillar-number" style="font-size:32px;">04</div>
+        <h4 class="card-title" style="font-size:13px;">Medical Credibility</h4>
+        <p style="font-size:11px; color:var(--text-muted);">Japanese doctors build trust</p>
+      </div>
+    </div>
+    <div class="grid-3 animate-in delay-3" style="margin-top:12px;">
+      <div class="card card-sm" style="text-align:center;">
+        <div class="pillar-number" style="font-size:32px;">05</div>
+        <h4 class="card-title" style="font-size:13px;">Patient Results</h4>
+        <p style="font-size:11px; color:var(--text-muted);">Document &amp; showcase transformations</p>
+      </div>
+      <div class="card card-sm" style="text-align:center;">
+        <div class="pillar-number" style="font-size:32px;">06</div>
+        <h4 class="card-title" style="font-size:13px;">Accessibility Advantage</h4>
+        <p style="font-size:11px; color:var(--text-muted);">Eliminate travel burden</p>
+      </div>
+      <div class="card card-sm" style="text-align:center;">
+        <div class="pillar-number" style="font-size:32px;">07</div>
+        <h4 class="card-title" style="font-size:13px;">Safety Narrative</h4>
+        <p style="font-size:11px; color:var(--text-muted);">Autologous = zero rejection risk</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 34: ROI PROJECTIONS -->
+<div class="slide" data-slide="34">
+  <div class="slide-inner">
+    <span class="slide-label animate-in">ROI</span>
+    <h2 class="slide-title animate-in delay-1">Return on Investment Projections</h2>
+    <div class="gold-line animate-in delay-1"></div>
+    <div class="animate-in delay-2">
+      <table class="data-table">
+        <thead><tr><th>Year</th><th>Conservative</th><th>Moderate</th><th>Aggressive</th></tr></thead>
+        <tbody>
+          <tr><td>Year 1</td><td>$5M</td><td>$7M</td><td>$10M</td></tr>
+          <tr><td>Year 2</td><td>$15M</td><td>$20M</td><td>$25M</td></tr>
+          <tr style="font-weight:700;"><td class="highlight">Total (2 Years)</td><td class="highlight">$20M</td><td class="highlight">$27M</td><td class="highlight">$35M</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="kpi-row animate-in delay-3" style="margin-top:24px;">
+      <div class="kpi-item">
+        <div class="kpi-val">100–200%</div>
+        <div class="kpi-label">Year 1 ROI</div>
+      </div>
+      <div class="kpi-item">
+        <div class="kpi-val">300–500%</div>
+        <div class="kpi-label">Year 2 ROI</div>
+      </div>
+      <div class="kpi-item">
+        <div class="kpi-val">$120K</div>
+        <div class="kpi-label">Customer LTV</div>
+      </div>
+      <div class="kpi-item">
+        <div class="kpi-val">Month 8–12</div>
+        <div class="kpi-label">Break-Even</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 35: NEXT STEPS -->
+<div class="slide" data-slide="35">
+  <div class="slide-inner">
+    <span class="slide-label animate-in">Next Steps</span>
+    <h2 class="slide-title animate-in delay-1">Immediate Action Plan</h2>
+    <div class="gold-line animate-in delay-1"></div>
+    <div class="two-col animate-in delay-2">
+      <div>
+        <h3 class="section-title">Week 1–2 Actions</h3>
+        <div class="timeline">
+          <div class="timeline-item">
+            <div class="tl-label">Action 1</div>
+            <div class="tl-text">Approve marketing strategy and budget allocation</div>
+          </div>
+          <div class="timeline-item">
+            <div class="tl-label">Action 2</div>
+            <div class="tl-text">Finalize team structure and begin hiring</div>
+          </div>
+          <div class="timeline-item">
+            <div class="tl-label">Action 3</div>
+            <div class="tl-text">Select and onboard agency partners</div>
+          </div>
+          <div class="timeline-item">
+            <div class="tl-label">Action 4</div>
+            <div class="tl-text">Begin website development kickoff</div>
+          </div>
+          <div class="timeline-item">
+            <div class="tl-label">Action 5</div>
+            <div class="tl-text">Start strategic partnership outreach</div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <h3 class="section-title">Quick Wins (First 90 Days)</h3>
+        <div class="card" style="margin-bottom:10px;">
+          <h4 class="card-title" style="font-size:14px;">LinkedIn Thought Leadership</h4>
+          <p class="body-text" style="font-size:12px;">Japanese doctors publish weekly insights — low cost, high credibility</p>
+        </div>
+        <div class="card" style="margin-bottom:10px;">
+          <h4 class="card-title" style="font-size:14px;">Google My Business</h4>
+          <p class="body-text" style="font-size:12px;">Optimize Dubai clinic + Abu Dhabi facility for local SEO dominance</p>
+        </div>
+        <div class="card" style="margin-bottom:10px;">
+          <h4 class="card-title" style="font-size:14px;">Educational Webinar Series</h4>
+          <p class="body-text" style="font-size:12px;">Monthly online sessions — lead generation and email database building</p>
+        </div>
+        <div class="card" style="margin-bottom:10px;">
+          <h4 class="card-title" style="font-size:14px;">Strategic Media Placement</h4>
+          <p class="body-text" style="font-size:12px;">2–3 key publications with facility feature stories</p>
+        </div>
+        <div class="card">
+          <h4 class="card-title" style="font-size:14px;">Referral Network Activation</h4>
+          <p class="body-text" style="font-size:12px;">Personal outreach to 20–30 key physicians with exclusive preview access</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 36: THANK YOU -->
+<div class="slide" data-slide="36">
+  <div class="slide-inner thank-slide">
+    <div class="jp-accent animate-in" style="font-family:'Noto Sans JP',sans-serif; font-size:14px; font-weight:300; color:var(--text-muted); letter-spacing:8px; margin-bottom:30px;">ありがとうございます</div>
+    <h1 class="animate-in delay-1">Thank You</h1>
+    <div style="width:120px; height:1px; margin:30px auto; background:linear-gradient(90deg,transparent,var(--gold),transparent);" class="animate-in delay-2"></div>
+    <p class="slide-subtitle animate-in delay-2" style="margin:0 auto; text-align:center;">
+      HELENE JAPANESE<br>Precision Regenerative Medicine
+    </p>
+    <div style="width:120px; height:1px; margin:30px auto; background:linear-gradient(90deg,transparent,var(--gold),transparent);" class="animate-in delay-3"></div>
+    <p style="font-size:11px; letter-spacing:3px; text-transform:uppercase; color:var(--text-muted); margin-top:40px;" class="animate-in delay-4">
+      Confidential — For Authorized Recipients Only
+    </p>
+  </div>
+</div>
+
+</div><!-- end slides-container -->
+
+<!-- ==================== JAVASCRIPT ==================== -->
+<script>
+(function() {
+  const slides = document.querySelectorAll('.slide');
+  const totalSlides = slides.length;
+  let currentSlide = 0;
+  let isAnimating = false;
+
+  // Update total count
+  document.getElementById('total').textContent = totalSlides;
+
+  // Build minimap
+  const minimap = document.getElementById('minimap');
+  for (let i = 0; i < totalSlides; i++) {
+    const dot = document.createElement('div');
+    dot.className = 'minimap-dot' + (i === 0 ? ' active' : '');
+    dot.addEventListener('click', () => goToSlide(i));
+    minimap.appendChild(dot);
+  }
+
+  function updateUI() {
+    // Progress bar
+    const progress = ((currentSlide + 1) / totalSlides) * 100;
+    document.getElementById('progress-bar').style.width = progress + '%';
+
+    // Counter
+    const counter = document.getElementById('slide-counter');
+    counter.querySelector('.current').textContent = String(currentSlide + 1).padStart(2, '0');
+
+    // Minimap
+    const dots = minimap.querySelectorAll('.minimap-dot');
+    dots.forEach((d, i) => d.classList.toggle('active', i === currentSlide));
+  }
+
+  function goToSlide(index) {
+    if (isAnimating || index === currentSlide || index < 0 || index >= totalSlides) return;
+    isAnimating = true;
+
+    const direction = index > currentSlide ? 1 : -1;
+    const oldSlide = slides[currentSlide];
+    const newSlide = slides[index];
+
+    // Remove active, add exit
+    oldSlide.classList.remove('active');
+    oldSlide.classList.add(direction > 0 ? 'exit-left' : '');
+    oldSlide.style.opacity = '0';
+    oldSlide.style.transform = direction > 0 ? 'translateX(-60px)' : 'translateX(60px)';
+
+    // Prepare new slide
+    newSlide.style.transform = direction > 0 ? 'translateX(60px)' : 'translateX(-60px)';
+    newSlide.style.opacity = '0';
+
+    setTimeout(() => {
+      newSlide.classList.add('active');
+      newSlide.style.transform = '';
+      newSlide.style.opacity = '';
+      currentSlide = index;
+      updateUI();
+
+      setTimeout(() => {
+        oldSlide.classList.remove('exit-left');
+        oldSlide.style.transform = '';
+        oldSlide.style.opacity = '';
+        isAnimating = false;
+      }, 100);
+    }, 50);
+  }
+
+  function nextSlide() { goToSlide(currentSlide + 1); }
+  function prevSlide() { goToSlide(currentSlide - 1); }
+
+  // Button navigation
+  document.getElementById('next-btn').addEventListener('click', nextSlide);
+  document.getElementById('prev-btn').addEventListener('click', prevSlide);
+
+  // Keyboard navigation
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'Enter') { e.preventDefault(); nextSlide(); }
+    if (e.key === 'ArrowLeft' || e.key === 'Backspace') { e.preventDefault(); prevSlide(); }
+    if (e.key === 'Home') { e.preventDefault(); goToSlide(0); }
+    if (e.key === 'End') { e.preventDefault(); goToSlide(totalSlides - 1); }
+  });
+
+  // Touch/swipe support
+  let touchStartX = 0;
+  let touchEndX = 0;
+  document.addEventListener('touchstart', (e) => { touchStartX = e.changedTouches[0].screenX; }, false);
+  document.addEventListener('touchend', (e) => {
+    touchEndX = e.changedTouches[0].screenX;
+    const diff = touchStartX - touchEndX;
+    if (Math.abs(diff) > 50) { diff > 0 ? nextSlide() : prevSlide(); }
+  }, false);
+
+  // Mouse wheel
+  let wheelTimeout;
+  document.addEventListener('wheel', (e) => {
+    clearTimeout(wheelTimeout);
+    wheelTimeout = setTimeout(() => {
+      if (e.deltaY > 0) nextSlide();
+      else if (e.deltaY < 0) prevSlide();
+    }, 80);
+  }, { passive: true });
+
+  // Initialize
+  updateUI();
+})();
+</script>
+</body>
+</html>
