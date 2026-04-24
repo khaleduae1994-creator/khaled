@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 520" width="420" height="520">
+  <defs>
+    <linearGradient id="bg7" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#0a0a0a"/>
+      <stop offset="100%" style="stop-color:#1c0030"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#e94560"/>
+      <stop offset="100%" style="stop-color:#f5a623"/>
+    </linearGradient>
+  </defs>
+  <rect width="420" height="520" fill="url(#bg7)" rx="16"/>
+
+  <!-- Header bar -->
+  <rect x="0" y="0" width="420" height="80" rx="16" fill="url(#accent)"/>
+  <rect x="0" y="60" width="420" height="20" fill="url(#accent)" opacity="0.5"/>
+  <text x="210" y="48" text-anchor="middle" font-family="Arial Black,sans-serif" font-size="28" fill="white" font-weight="bold" letter-spacing="4">IRON GYM</text>
+
+  <!-- Tagline -->
+  <text x="210" y="108" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" fill="#e94560" letter-spacing="3">NO LIMITS. NO EXCUSES.</text>
+
+  <!-- Divider -->
+  <rect x="30" y="120" width="360" height="3" rx="2" fill="url(#accent)"/>
+
+  <!-- Class Schedule -->
+  <text x="210" y="152" text-anchor="middle" font-family="Arial Black,sans-serif" font-size="16" fill="white" letter-spacing="2">WEEKLY CLASS SCHEDULE</text>
+
+  <!-- Days -->
+  
+  <rect x="30" y="185" width="360" height="34" rx="8" fill="#e94560" fill-opacity="0.12" stroke="#e94560" stroke-width="1"/>
+  <text x="50"  y="207" font-family="Arial Black,sans-serif" font-size="12" fill="#e94560" font-weight="bold">MON</text>
+  <text x="105" y="207" font-family="Arial,sans-serif" font-size="13" fill="white">CrossFit HIIT</text>
+  <text x="355" y="207" text-anchor="end" font-family="monospace" font-size="11" fill="#aaa">06:00 AM</text>
+  <rect x="30" y="225" width="360" height="34" rx="8" fill="#f5a623" fill-opacity="0.12" stroke="#f5a623" stroke-width="1"/>
+  <text x="50"  y="247" font-family="Arial Black,sans-serif" font-size="12" fill="#f5a623" font-weight="bold">TUE</text>
+  <text x="105" y="247" font-family="Arial,sans-serif" font-size="13" fill="white">Powerlifting</text>
+  <text x="355" y="247" text-anchor="end" font-family="monospace" font-size="11" fill="#aaa">07:00 AM</text>
+  <rect x="30" y="265" width="360" height="34" rx="8" fill="#4ecdc4" fill-opacity="0.12" stroke="#4ecdc4" stroke-width="1"/>
+  <text x="50"  y="287" font-family="Arial Black,sans-serif" font-size="12" fill="#4ecdc4" font-weight="bold">WED</text>
+  <text x="105" y="287" font-family="Arial,sans-serif" font-size="13" fill="white">Yoga & Stretch</text>
+  <text x="355" y="287" text-anchor="end" font-family="monospace" font-size="11" fill="#aaa">06:30 AM</text>
+  <rect x="30" y="305" width="360" height="34" rx="8" fill="#9b59b6" fill-opacity="0.12" stroke="#9b59b6" stroke-width="1"/>
+  <text x="50"  y="327" font-family="Arial Black,sans-serif" font-size="12" fill="#9b59b6" font-weight="bold">THU</text>
+  <text x="105" y="327" font-family="Arial,sans-serif" font-size="13" fill="white">Kettlebell Circuit</text>
+  <text x="355" y="327" text-anchor="end" font-family="monospace" font-size="11" fill="#aaa">07:00 AM</text>
+  <rect x="30" y="345" width="360" height="34" rx="8" fill="#e94560" fill-opacity="0.12" stroke="#e94560" stroke-width="1"/>
+  <text x="50"  y="367" font-family="Arial Black,sans-serif" font-size="12" fill="#e94560" font-weight="bold">FRI</text>
+  <text x="105" y="367" font-family="Arial,sans-serif" font-size="13" fill="white">Heavy Barbell</text>
+  <text x="355" y="367" text-anchor="end" font-family="monospace" font-size="11" fill="#aaa">06:00 AM</text>
+  <rect x="30" y="385" width="360" height="34" rx="8" fill="#f5a623" fill-opacity="0.12" stroke="#f5a623" stroke-width="1"/>
+  <text x="50"  y="407" font-family="Arial Black,sans-serif" font-size="12" fill="#f5a623" font-weight="bold">SAT</text>
+  <text x="105" y="407" font-family="Arial,sans-serif" font-size="13" fill="white">Bootcamp</text>
+  <text x="355" y="407" text-anchor="end" font-family="monospace" font-size="11" fill="#aaa">08:00 AM</text>
+  <rect x="30" y="425" width="360" height="34" rx="8" fill="#4ecdc4" fill-opacity="0.12" stroke="#4ecdc4" stroke-width="1"/>
+  <text x="50"  y="447" font-family="Arial Black,sans-serif" font-size="12" fill="#4ecdc4" font-weight="bold">SUN</text>
+  <text x="105" y="447" font-family="Arial,sans-serif" font-size="13" fill="white">Active Recovery</text>
+  <text x="355" y="447" text-anchor="end" font-family="monospace" font-size="11" fill="#aaa">09:00 AM</text>
+
+  <!-- Footer -->
+  <rect x="30" y="472" width="360" height="3" rx="2" fill="url(#accent)"/>
+  <text x="210" y="496" text-anchor="middle" font-family="Arial,sans-serif" font-size="12" fill="#888">📍 123 Fitness Ave  •  📞 (555) 987-6543</text>
+  <text x="210" y="512" text-anchor="middle" font-family="Arial,sans-serif" font-size="11" fill="#555">www.irongym.com</text>
+</svg>

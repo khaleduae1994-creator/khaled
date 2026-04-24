@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 280" width="460" height="280">
+  <defs>
+    <linearGradient id="bg4" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#0d1117"/>
+      <stop offset="100%" style="stop-color:#1a2332"/>
+    </linearGradient>
+    <linearGradient id="frame" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#3a3a3a"/>
+      <stop offset="100%" style="stop-color:#111"/>
+    </linearGradient>
+    <linearGradient id="belt" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#2c2c2c"/>
+      <stop offset="50%" style="stop-color:#1a1a1a"/>
+      <stop offset="100%" style="stop-color:#0a0a0a"/>
+    </linearGradient>
+    <linearGradient id="screen" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#001a33"/>
+      <stop offset="100%" style="stop-color:#003366"/>
+    </linearGradient>
+  </defs>
+  <rect width="460" height="280" fill="url(#bg4)" rx="16"/>
+  <text x="230" y="30" text-anchor="middle" font-family="Arial Black,sans-serif" font-size="18" fill="#00d4ff" font-weight="bold" letter-spacing="3">CARDIO ZONE</text>
+
+  <!-- Handles / uprights -->
+  <rect x="100" y="55" width="12" height="130" rx="6" fill="url(#frame)"/>
+  <rect x="348" y="55" width="12" height="130" rx="6" fill="url(#frame)"/>
+
+  <!-- Handlebar -->
+  <rect x="100" y="55" width="260" height="12" rx="6" fill="url(#frame)"/>
+  <rect x="100" y="105" width="260" height="8" rx="4" fill="#2a2a2a"/>
+
+  <!-- Display console -->
+  <rect x="165" y="58" width="130" height="68" rx="8" fill="url(#screen)" stroke="#00d4ff" stroke-width="2"/>
+  <text x="230" y="82" text-anchor="middle" font-family="monospace" font-size="10" fill="#00d4ff">SPEED: 10.5 km/h</text>
+  <text x="230" y="96" text-anchor="middle" font-family="monospace" font-size="10" fill="#00ff88">TIME:  00:32:14</text>
+  <text x="230" y="110" text-anchor="middle" font-family="monospace" font-size="10" fill="#ffaa00">CALS:  320 kcal</text>
+
+  <!-- Belt platform -->
+  <rect x="72" y="175" width="316" height="48" rx="10" fill="url(#belt)" stroke="#333" stroke-width="2"/>
+  <!-- Belt stripes -->
+  <line x1="110" y1="175" x2="110" y2="223" stroke="#333" stroke-width="2"/>
+  <line x1="155" y1="175" x2="155" y2="223" stroke="#333" stroke-width="2"/>
+  <line x1="200" y1="175" x2="200" y2="223" stroke="#333" stroke-width="2"/>
+  <line x1="245" y1="175" x2="245" y2="223" stroke="#333" stroke-width="2"/>
+  <line x1="290" y1="175" x2="290" y2="223" stroke="#333" stroke-width="2"/>
+  <line x1="335" y1="175" x2="335" y2="223" stroke="#333" stroke-width="2"/>
+  <!-- Rollers -->
+  <ellipse cx="82"  cy="199" rx="12" ry="26" fill="#444" stroke="#666" stroke-width="2"/>
+  <ellipse cx="378" cy="199" rx="12" ry="26" fill="#444" stroke="#666" stroke-width="2"/>
+
+  <!-- Feet / base -->
+  <rect x="65"  y="220" width="40" height="14" rx="5" fill="#222"/>
+  <rect x="355" y="220" width="40" height="14" rx="5" fill="#222"/>
+
+  <text x="230" y="258" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" fill="#aaaaaa">🏃 Treadmill — Cardio Machine</text>
+</svg>
