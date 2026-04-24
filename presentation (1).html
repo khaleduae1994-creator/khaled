@@ -316,6 +316,99 @@ p.body-text {
   .stat-value { font-size: 32px; }
 }
 
+/* ===== REFERENCE CARDS ===== */
+.ref-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(201,169,110,0.18);
+  border-radius: 14px;
+  padding: 22px 20px 18px;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+.ref-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.ref-card:hover {
+  border-color: var(--gold-dark);
+  background: rgba(201,169,110,0.05);
+  transform: translateY(-2px);
+}
+.ref-card:hover::before { opacity: 1; }
+
+.ref-avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--gold-dark), var(--gold));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Inter', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--bg-dark);
+  letter-spacing: 0.5px;
+  flex-shrink: 0;
+  margin-bottom: 14px;
+  box-shadow: 0 4px 14px rgba(201,169,110,0.25);
+}
+
+.ref-info { width: 100%; }
+
+.ref-name {
+  font-family: 'Inter', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0 0 4px;
+  letter-spacing: 0.3px;
+}
+.ref-title {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--gold);
+  margin: 0 0 3px;
+  letter-spacing: 0.3px;
+}
+.ref-org {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin: 0;
+  line-height: 1.4;
+}
+.ref-divider {
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(201,169,110,0.25), transparent);
+  margin: 12px 0;
+}
+.ref-contact {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 5px;
+  font-size: 11.5px;
+  color: var(--text-secondary);
+  word-break: break-all;
+}
+.ref-contact:last-child { margin-bottom: 0; }
+.ref-icon {
+  font-size: 12px;
+  color: var(--gold);
+  flex-shrink: 0;
+  opacity: 0.8;
+}
+
 /* ===== MINIMAP ===== */
 #minimap {
   position: fixed; left: 20px; top: 50%; transform: translateY(-50%);
@@ -336,7 +429,7 @@ p.body-text {
 <div id="progress-bar" style="width: 0%"></div>
 
 <!-- Slide Counter -->
-<div id="slide-counter"><span class="current">01</span> / <span id="total">36</span></div>
+<div id="slide-counter"><span class="current">01</span> / <span id="total">37</span></div>
 
 <!-- Navigation -->
 <button class="nav-btn" id="prev-btn">&#8592;</button>
@@ -1653,8 +1746,134 @@ p.body-text {
   </div>
 </div>
 
-<!-- SLIDE 36: THANK YOU -->
+<!-- SLIDE 36: REFERENCES -->
 <div class="slide" data-slide="36">
+  <div class="slide-inner">
+    <span class="slide-label animate-in">References</span>
+    <h2 class="slide-title animate-in delay-1">Key Contacts &amp; References</h2>
+    <div class="gold-line animate-in delay-1"></div>
+    <div class="grid-3 animate-in delay-2" style="margin-top:24px;">
+
+      <!-- Reference 1 -->
+      <div class="ref-card">
+        <div class="ref-avatar">DY</div>
+        <div class="ref-info">
+          <h4 class="ref-name">Dr. Yuki Tanaka</h4>
+          <p class="ref-title">Chief Medical Officer</p>
+          <p class="ref-org">Helene Japanese — Tokyo Headquarters</p>
+          <div class="ref-divider"></div>
+          <div class="ref-contact">
+            <span class="ref-icon">✉</span>
+            <span>y.tanaka@helene-jp.com</span>
+          </div>
+          <div class="ref-contact">
+            <span class="ref-icon">✆</span>
+            <span>+81 3 1234 5678</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Reference 2 -->
+      <div class="ref-card">
+        <div class="ref-avatar">SA</div>
+        <div class="ref-info">
+          <h4 class="ref-name">Sana Al-Rashidi</h4>
+          <p class="ref-title">Director of Partnerships</p>
+          <p class="ref-org">Helene Japanese — UAE Operations</p>
+          <div class="ref-divider"></div>
+          <div class="ref-contact">
+            <span class="ref-icon">✉</span>
+            <span>s.rashidi@helene-jp.ae</span>
+          </div>
+          <div class="ref-contact">
+            <span class="ref-icon">✆</span>
+            <span>+971 4 567 8901</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Reference 3 -->
+      <div class="ref-card">
+        <div class="ref-avatar">KH</div>
+        <div class="ref-info">
+          <h4 class="ref-name">Dr. Kenji Hayashi</h4>
+          <p class="ref-title">Lead Stem Cell Researcher</p>
+          <p class="ref-org">Helene Japanese — R&amp;D Division</p>
+          <div class="ref-divider"></div>
+          <div class="ref-contact">
+            <span class="ref-icon">✉</span>
+            <span>k.hayashi@helene-jp.com</span>
+          </div>
+          <div class="ref-contact">
+            <span class="ref-icon">✆</span>
+            <span>+81 3 2345 6789</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Reference 4 -->
+      <div class="ref-card">
+        <div class="ref-avatar">MA</div>
+        <div class="ref-info">
+          <h4 class="ref-name">Mohammed Al-Farsi</h4>
+          <p class="ref-title">Head of Medical Affairs</p>
+          <p class="ref-org">Abu Dhabi Health Regulatory Authority</p>
+          <div class="ref-divider"></div>
+          <div class="ref-contact">
+            <span class="ref-icon">✉</span>
+            <span>m.alfarsi@haad.ae</span>
+          </div>
+          <div class="ref-contact">
+            <span class="ref-icon">✆</span>
+            <span>+971 2 456 7890</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Reference 5 -->
+      <div class="ref-card">
+        <div class="ref-avatar">LM</div>
+        <div class="ref-info">
+          <h4 class="ref-name">Dr. Layla Mansour</h4>
+          <p class="ref-title">Chief of Regenerative Medicine</p>
+          <p class="ref-org">Cleveland Clinic Abu Dhabi</p>
+          <div class="ref-divider"></div>
+          <div class="ref-contact">
+            <span class="ref-icon">✉</span>
+            <span>l.mansour@clevelandclinicabudhabi.ae</span>
+          </div>
+          <div class="ref-contact">
+            <span class="ref-icon">✆</span>
+            <span>+971 2 345 6789</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Reference 6 -->
+      <div class="ref-card">
+        <div class="ref-avatar">RM</div>
+        <div class="ref-info">
+          <h4 class="ref-name">Reza Mohammadi</h4>
+          <p class="ref-title">Senior Marketing Strategist</p>
+          <p class="ref-org">GCC Health &amp; Luxury Consultancy</p>
+          <div class="ref-divider"></div>
+          <div class="ref-contact">
+            <span class="ref-icon">✉</span>
+            <span>r.mohammadi@gcchealthconsult.com</span>
+          </div>
+          <div class="ref-contact">
+            <span class="ref-icon">✆</span>
+            <span>+971 50 678 9012</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 37: THANK YOU -->
+<div class="slide" data-slide="37">
   <div class="slide-inner thank-slide">
     <div class="jp-accent animate-in" style="font-family:'Noto Sans JP',sans-serif; font-size:14px; font-weight:300; color:var(--text-muted); letter-spacing:8px; margin-bottom:30px;">ありがとうございます</div>
     <h1 class="animate-in delay-1">Thank You</h1>
