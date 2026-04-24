@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <defs>
+    <linearGradient id="bg6" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#0a0a0f"/>
+      <stop offset="100%" style="stop-color:#16213e"/>
+    </linearGradient>
+    <linearGradient id="runner" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#c9a96e"/>
+      <stop offset="100%" style="stop-color:#a07d3f"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="400" fill="url(#bg6)"/>
+  <circle cx="200" cy="100" r="25" fill="url(#runner)"/>
+  <line x1="200" y1="125" x2="200" y2="200" stroke="url(#runner)" stroke-width="4"/>
+  <line x1="200" y1="160" x2="260" y2="140" stroke="url(#runner)" stroke-width="3"/>
+  <line x1="200" y1="160" x2="150" y2="180" stroke="url(#runner)" stroke-width="3"/>
+  <line x1="200" y1="200" x2="240" y2="280" stroke="url(#runner)" stroke-width="4"/>
+  <line x1="200" y1="200" x2="160" y2="260" stroke="url(#runner)" stroke-width="4"/>
+  <path d="M50 320 Q200 300 350 320" fill="none" stroke="#c9a96e" stroke-width="2" opacity="0.5"/>
+  <text x="200" y="370" text-anchor="middle" font-family="Arial" font-size="16" fill="#a09a90">ACTIVE LIFESTYLE</text>
+</svg>

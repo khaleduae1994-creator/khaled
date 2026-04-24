@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+  <defs>
+    <linearGradient id="bg1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#1a1a2e"/>
+      <stop offset="100%" style="stop-color:#16213e"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#c9a96e"/>
+      <stop offset="100%" style="stop-color:#e2c992"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg1)"/>
+  <circle cx="400" cy="280" r="180" fill="none" stroke="url(#gold)" stroke-width="8" opacity="0.3"/>
+  <circle cx="400" cy="280" r="140" fill="none" stroke="url(#gold)" stroke-width="4" opacity="0.5"/>
+  <circle cx="400" cy="280" r="100" fill="none" stroke="url(#gold)" stroke-width="2" opacity="0.7"/>
+  <text x="400" y="280" text-anchor="middle" dominant-baseline="middle" font-family="Arial" font-size="24" fill="#c9a96e" opacity="0.8">GYM</text>
+  <text x="400" y="480" text-anchor="middle" font-family="Arial" font-size="48" fill="#e2c992" font-weight="bold">WELLNESS &amp; VITALITY</text>
+  <text x="400" y="530" text-anchor="middle" font-family="Arial" font-size="18" fill="#a09a90">Premium Fitness Experience</text>
+</svg>
